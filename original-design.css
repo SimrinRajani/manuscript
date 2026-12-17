@@ -1,0 +1,348 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=DM+Serif+Display:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+/* fonts: Archivo (sans), DM Serif Display (display serif), Source Serif 4 (body), IBM Plex Mono (mono) */
+
+html {
+  font-size: 20px; /*base font size that the rem refers to*/
+}
+
+/*BASE VARIABLE SYSTEM*/
+:root {
+	/*TEXT SIZING VARIABLES: small steps for reading, big jumps for display*/
+	--text-s: 0.875rem;/* 17.5px: labels,data*/
+	--text-base: 1rem;/* 20px: body */
+	--text-l: 1.25rem;/* 25px: subheading */
+	--text-xl: 1.5rem;/* 30px: a larger step */
+	--text-2xl: 2rem;/* 40px: block quotes,statements*/
+	--text-3xl: 3rem;/* 60px: big statments, feelings list */
+	--text-4xl: 5rem;/* 100px*/
+	--text-5xl: 6rem;/* 120px: headlines, footer watermark */
+	--text-gigantic: 8rem;/* 160px: the biggest size, used only for "feeling", so the emotional word literally outweighs everything else */
+
+	/*SPACE SIZING VARIABLES:
+	Mostly doubles at each step (0.5 → 1 → 2 → 4 → 8), so spacing stays proportional and rhythmic instead of random. Used for margins and padding.*/
+	--space-xs: 0.5rem;/* 10px */
+	--space-s: 1rem;/* 20px */
+	--space-m: 2rem;/* 40px */
+	--space-l: 4rem;/* 80px */
+	--space-xl: 8rem;/* 160px */
+	--space-2xl: 12rem;/* 240px */
+	--space-3xl: 20rem;/* 400px */
+
+	/*FONT VARIABLES*/
+	--serif: "DM Serif Display", "Iowan Old Style", Georgia, serif;/* the expressive voice: "feeling", quotes, the feeling words- A high-contrast display serif (emotional, human) */
+	--body: "Source Serif 4", "Iowan Old Style", Georgia, serif;/* regular reading: all body paragraphs - designed for comfortable readibility*/
+	--sans: "Archivo", "Helvetica Neue", Arial, sans-serif;/* strong claims: "HOOKED ON A", "ROCK:", "ME:", the two big caps statements, the closing questions, the footer (heavy, blunt, structural) */
+	--mono: "IBM Plex Mono", "SF Mono", monospace;/* data and interface: the top line, nav buttons, credits, byline,the product names (mechanical, factual)*/
+
+	/*COLOR VARIABLES*/
+	--coral: rgb(244, 62, 6); /*FEELING:the words feeling, feel, the "feeling" quotes, the lines next to feeling quotes*/
+	--bright-pink:#ff00bb; /*INTERACTION: anything you can click- links, nav button hover*/
+	--teal:darkcyan; /*FUNCTION: words and lines beside the "function" quotes*/
+	--gold:rgb(234, 198, 137); /*HIGHLIGHTER FOR READER: quoted phrases, etc*/
+	--paper:rgb(240, 240, 240); /*background color for og article for clean reading and classic*/
+	--dark:rgb(15, 14, 14); /*background color for response to signify more personal deeper reflection, close to black to feel like a dim room with occasional glowing words*/
+}
+
+body {
+  background: var(--paper);
+  color: black;
+  line-height: 2;
+  font-size: var(--text-base);
+  font-family: var(--body);
+}
+
+/*OVERALL STYLISTIC ELEMENTS (apply to the whole page) */
+/*<i> ITALIC is officially for text "in an alternate voice or mood" - Feeling=mood and this is a tag I used to identify all the 'CORAL' feeling words throughout the page*/
+i{
+	color: var(--coral);
+}
+/*<b> BOLD is officially for drawing attention "for utilitarian purposes" Utilitarian=function and this is a tag I used to identify all the 'TEAL' functional words throughout the page*/
+b{
+	color: var(--teal);
+}
+/*<em> used in the correct semantic sense- stress emphasis, the word you'd lean on when speaking*/
+em{
+	font-style: italic;
+}
+/*highlighter*/
+mark{
+	background-color:var(--gold) ;
+}
+/*all links*/
+a {
+  color: var(--bright-pink);
+  text-decoration: underline;
+}
+
+
+
+/* HEADER (top line, title, nav)*/
+header{
+	/* TOP LINE : the course name (left) and date (right)
+	Design role: a quiet "document label", like the stamp on a file. It's metadata, the most factual layer of the page, so it stays small and calm and lets the title be the first emotional moment.*/
+	.top-line {
+		font-size: var(--text-s);
+		letter-spacing: 0.3rem;
+		font-family: var(--mono);
+		color: black;
+		padding:var(--space-s); /** 20px of space INSIDE the bar, on all four sides, so the text doesn't touch the edges or the dotted line. */
+		margin-block-end: var(--space-l); /* 80px of space BELOW the bar, before the title, "block-end" = the bottom */
+		text-transform: uppercase;
+		border-bottom: var(--teal) dotted 0.3rem;
+		text-align: justify; /* justified text stretches the space between words so the line fills the full width-only two "words": the course name and the date. All the extra space goes between them, which pushes one to the left edge and one to the right edge. */
+		text-align-last: justify;/*browsers never justify the last line of a paragraph, since this is only one line needed this part to make that stretch apply to this single line*/
+
+		/* TOP LINE TEXT*/
+		p{
+			display: inline-block;/*makes it sit in the same line*/
+			margin:0;/*removes extra space around the p blocks*/
+		}
+		/* TOP LINE TIME*/
+		time{
+			display: inline-block;
+		}
+	}
+	/* TITLE */
+	hgroup {
+		/*HOOKED ON A*/
+		h1 {
+		text-transform: uppercase;
+		font-size: var(--text-5xl);
+		line-height: 1;
+		font-weight: 800;
+		font-family:var(--sans);
+		text-align:center;
+		margin-inline: var(--space-2xl);
+		margin-block: var(--space-l);
+		letter-spacing: -0.045em;
+		}
+		/*FEELING*/
+		em {
+		text-transform: lowercase;
+		font-style: italic;
+		color:var(--coral);
+		font-family: var(--serif);
+		font-size: var(--text-gigantic);
+		text-shadow:0 0 3rem var(--teal); /*1st 0: horizontal offset(How far the shadow moves right, negative is left), 2nd 0: vertical offset(How far the shadow moves down, negative number moves it up),rem: blur(how soft and spread out the shadow is), rgba(...): color) learned here: MDN https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-shadow*/
+		}
+		/*SUBHEADING*/
+		p{
+			font-family: var(--mono);
+			text-transform:uppercase;
+			opacity: 60%;
+			text-align: center;
+		}
+	}
+	/* NAV */
+	nav {
+	/*centers nav buttons*/
+		text-align: center;
+		margin-block: var(--space-l);
+		/*properties of nav buttons themselves*/
+		a{
+		padding: var(--space-s);
+		border: 0.04rem solid black;
+		color: black;
+		text-decoration: none; /*takes away the hyperlink underline and turns into a button look*/
+		font-size: var(--text-s);
+		border-radius: 10%;
+		font-family: var(--mono);
+		}
+		/*list of nav buttons/controls positioning*/
+		li{
+			display: inline-block;/*puts the two nav links next to each other in the same line*/
+			margin-inline-end: var(--space-s);/*adds space between the two blocks*/
+		}
+	}
+	nav a:hover {
+	color: var(--bright-pink);/*pink for interaction*/
+	font-weight: 600;
+	border:0.1rem solid var(--bright-pink);
+	}
+}
+
+
+/*ARTICLE TITLE 'ROCK'*/
+#article{
+  margin-block: var(--space-l);
+  margin-inline:var(--space-xl) ;
+  padding: var(--space-m);
+
+	/* ARTICLE HEADING 'ROCK' (hollow style on purpose, rock's article is the framework so its empty)*/
+	h2 {
+	font-size: var(--text-5xl);
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.3rem;
+	font-family: var(--sans);
+	color: transparent; /*hides fill*/
+	-webkit-text-stroke: 0.1rem black;/*adds a black outline to the text, works with every browser (learned here: MDN https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/-webkit-text-stroke)*/
+	}
+	/* ARTICLE BODY*/
+	p {
+	font-size: var(--text-base);
+	line-height: 1.6;
+	margin-block-end:var(--space-m);
+	font-family: var(--body);
+	}
+
+	/* ARTICLE BLOCKQUOTES*/
+	blockquote {
+	margin-block:var(--space-m);
+	font-family: var(--serif);
+	font-size: var(--text-2xl);
+	line-height: 1.2;
+	font-style: italic;
+	color: black;
+	padding-block: var(--space-m);
+	padding-left: var(--space-m);
+	border-left:var(--teal) solid 0.6rem;
+	}
+	/* FEELING ARTICLE BLOCKQUOTE*/
+	blockquote.feeling {
+	margin-block:var(--space-m);
+	font-family: var(--serif);
+	font-size: var(--text-2xl);
+	line-height: 1.2;
+	font-style: italic;
+	color: black;
+	padding-block: var(--space-m);
+	padding-right: var(--space-m); /*creates space between quote and border*/
+	padding-left: 0;
+	border-left: 0;
+	border-right:var(--coral) solid 0.6rem;
+	text-align: right;
+	}
+	/* LAST ARTICLE BLOCKQUOTE*/
+	blockquote:last-of-type { /*targets only the last blockquote in this section*/
+	margin-block:var(--space-m);
+	font-family: var(--sans);
+	font-size: var(--text-3xl);
+	line-height: 1.2;
+	color: black;
+	padding-block: var(--space-m);
+	padding-left:0;/*undoes the rule for left side spacing applied to all blockquotes*/
+	border-left: 0; /*undoes the rule from left teal border applied to all blockquotes*/
+	border-bottom:var(--coral) solid 0.6rem;
+	text-transform: uppercase;
+	font-style: normal;
+	font-weight: 700;
+	}
+	/*changes font of last line that states the author*/
+	p:last-of-type{/*targets last p in the section*/
+		font-family: var(--mono);
+	}
+}
+
+/* RESPONSE*/
+
+#response {
+/* linear-gradient = smooth blend between colors | to bottom = direction (top → down) | var(--paper) 0 = starts paper at the top | var(--dark) 15rem = reaches dark 15rem down, then stays dark */
+  background:linear-gradient(to bottom, var(--paper) 0, rgb(15, 14, 14) 15rem); /*background gradient to signify rocks ideas blurring into mine, I agree with his POV and add more insights so its not a harsh cut-off,learned here:MDN https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient*/
+  padding-top: var(--space-l);
+  padding-inline: var(--space-2xl);/*used padding here instead of margin because wanted to keep the black background full bleed*/
+  color:var(--paper);
+  padding-top:10rem;/*moves the response section into the dark background*/
+  padding-bottom: var(--space-2xl);
+	mark{
+		color: black;/*added black text for marks on this section so the text is readable on the gold highlighter background*/
+	}
+	/* RESPONSE HEADING 'ME'*/
+	h2 {
+	font-size: var(--text-5xl);
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.3rem;
+	font-family: var(--sans);
+	color:var(--paper); /*fully filled in and not hollow because it shows that rock's article was the framework and my ideas and reflection filled the empty space*/
+	}
+	/* RESPONSE SUBHEADING HEADING (quick personal tangent)*/
+	h3 {
+	font-size: var(--text-l);
+	text-transform: uppercase;
+	font-family: var(--mono);
+	color:var(--paper);
+	border-bottom: dotted white 0.1rem;
+	padding-bottom: var(--space-m)
+	}
+	/* RESPONSE BODY*/
+	p {
+	font-size: var(--text-base);
+	line-height: 1.6;
+	margin-block-end:var(--space-m);
+	font-family: var(--body);
+	}
+	/* RESPONSE BLOCKQUOTES*/
+	blockquote {
+	margin-block:var(--space-m);
+	font-family: var(--serif);
+	font-size: var(--text-2xl);
+	line-height: 1.2;
+	font-style: italic;
+	color: white;
+	padding-block: var(--space-m);
+	padding-left: var(--space-m);
+	border-left:var(--teal) solid 0.6rem;
+	}
+
+	/* PRODUCT → FEELING LIST */
+	dl {
+		margin-block: var(--space-m);
+		padding: var(--space-m);
+
+		/* the product = data, so mono */
+		dt {
+			margin-inline-start: var(--space-2xl);
+			font-family: var(--mono);
+			font-size: var(--text-s);
+			text-transform: uppercase;
+			letter-spacing: 0.15em;
+			color: var(--teal);
+		}
+
+		/* the feeling it gives you */
+		dd {
+			margin-inline-start: var(--space-3xl);
+			margin-block-end: var(--space-m);
+			font-family: var(--serif);
+			font-style: italic;
+			font-size: var(--text-3xl);
+			line-height: 1;
+		}
+		dd:hover{
+			color: var(--coral);
+			text-shadow: 0 0 1rem rgb(150, 93, 93);
+		}
+	}
+	/* the big closing statements */
+	.statement {
+		font-family: var(--sans);
+		font-size: var(--text-2xl);
+		font-weight: 700;
+		line-height: 1.1;
+		text-transform: uppercase;
+		margin-block: var(--space-m);
+	}
+	.statement.function:hover{
+			color:var(--teal);
+		}
+	.statement.feeling:hover{
+			color:var(--coral);
+		}
+	p:last-of-type{
+		font-family: var(--mono);
+	}
+}
+
+footer{
+	font-size: var(--text-5xl);
+	color: rgb(38, 38, 38);
+	text-transform: uppercase;
+	font-family: var(--sans);
+	font-weight: bolder;
+	line-height: var(--space-l);
+	background: rgb(11, 11, 11);
+	padding-bottom:var(--space-m)
+}
+
+
