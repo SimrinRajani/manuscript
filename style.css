@@ -3,7 +3,7 @@
 	--brown: rgb(52, 21, 7);
 	--dark: #020000;
 	--cream: rgb(248, 242, 233);
-	--tan: hsl(32, 62%, 72%);
+	--tan: hsl(32, 51%, 73%);
 	--coffee: rgb(129, 94, 58);
 
 	--text-base: 1.2rem;
@@ -21,7 +21,7 @@
 	--lux-font:'Cormorant', Georgia, serif;
 	--soft-font-display:'Fraunces', Georgia, serif;
 	--soft-font:Arial, sans-serif;
-	--bold-font-display:'Archivo', sans-serif;
+	--bold-font-display:'Vina Sans', sans-serif;
 	--bold-font:Arial, sans-serif;
 }
 
@@ -114,6 +114,11 @@ header, main {
 	margin-inline: auto;
 	text-align: center;
 }
+
+header p {
+  text-align: center;
+}
+
 p {
 	text-align: left;
 	margin: var(--space);
@@ -166,8 +171,6 @@ header, main {
 }
 
 /* ---------- LUXURIOUS ---------- */
-/* gold on near-black. Facts in small spaced capitals,
-   feelings in big gold script that glows brighter when you hover */
 body:has(#lux:checked) {
 	--glow: 0 0 0.6rem rgb(228 194 140 / 0.5);
 	--glow-strong: 0 0 0.5rem var(--accent), 0 0 1.5rem var(--accent), 0 0 3rem var(--accent);
@@ -251,12 +254,13 @@ body:has(#soft:checked) {
 
 
 	/* frame: soft blurred circles of color behind the title and the ending */
-	& > header,& footer {
-  padding-block: var(--space-xxl);
+& > header,
+& footer {
+  padding-block: var(--space-xl);
   background:
-    radial-gradient(circle at 30% 35%, var(--tan), transparent 35%),
-    radial-gradient(circle at 70% 55%, color-mix(in srgb, var(--coffee) 60%, transparent), transparent 30%),
-    radial-gradient(circle at 45% 80%, color-mix(in srgb, var(--brown) 25%, transparent), transparent 30%);
+    radial-gradient(circle 10rem at 30% 35%, var(--tan) 0 15%, transparent 100%),
+    radial-gradient(circle 8rem at 70% 55%, color-mix(in srgb, var(--coffee) 85%, transparent), transparent 100%),
+    radial-gradient(circle 8rem at 45% 80%, color-mix(in srgb, var(--brown) 50%, transparent), transparent 100%);
 }
 
 	/* title and headings*/
@@ -302,7 +306,7 @@ body:has(#soft:checked) {
 		color: var(--coffee);
 	}
 
-	/* highlights: a soft pink pill */
+	/* highlights: a soft pill shaped highlight*/
 	mark {
 		color: var(--ink);
 		background: color-mix(in srgb, var(--accent) 50%, transparent);
@@ -320,10 +324,9 @@ body:has(#soft:checked) {
 }
 
 /* ---------- BOLD ---------- */
-/* loud, heavy, graphic. No frame: the type is the frame */
 body:has(#bold:checked) {
 
-	/* title and headings: huge, tight lowercase */
+	/* title and headings: huge*/
 	h1, h2 {
 		font-family: var(--font-display);
 		font-size: var(--text-xl);
@@ -336,6 +339,61 @@ body:has(#bold:checked) {
 	h1,h2 {
 		margin-block: var(--space-xl);
 	}
+
+		/* quotes: big heavy capitals */
+	blockquote {
+		font-family: var(--font-display);
+		font-size: var(--text-l);
+		font-weight: 800;
+		line-height: 0.95;
+		text-transform: uppercase;
+		margin-inline: 0;
+	}
+
+	/* feelings: a solid block of color */
+	i, em {
+		font-style: normal;
+		background: var(--accent);
+		color: var(--ink);
+		padding-inline: 0.15em;
+	}
+	dd {
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: -0.05em;
+	}
+
+	/* facts: faded */
+	b {
+		opacity: 0.4;
+	}
+
+	/* highlights: an outlined pill */
+	mark {
+		color: var(--ink);
+		border: 0.15rem solid var(--accent);
+		border-radius: 99rem;
+		padding-inline: 0.5rem;
+	}
+	a {
+		text-decoration: underline 0.2rem var(--accent);
+		text-underline-offset: 0.3rem;
+	}
+
+	/* hover: feelings, highlights and links flip to cream */
+	i:hover, em:hover, dd:hover, mark:hover, a:hover {
+		background: var(--ink);
+		color: var(--bg);
+	}
+
+	footer {
+		font-family: var(--font-display);
+		font-size: var(--text-m);
+		font-weight: 900;
+	}
+}
 
 
 
