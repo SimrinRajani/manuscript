@@ -23,8 +23,6 @@ body {
 	--accent: var(--brown);
 	--font: Arial, sans-serif;
 }
-
-
 body:has(#lux:checked) {
 	--bg: var(--brown);
 	--ink: var(--cream);
@@ -54,8 +52,6 @@ body {
 	display: grid;
 	grid-template-columns: 10rem 1fr;
 }
-
-
 
 /* ---------- MOOD SWITCHER ---------- */
 .moods {
@@ -90,71 +86,54 @@ mark {
 }
 a {
 	color: inherit;
+	text-decoration: underline;
 }
 p {
 	max-width: 40rem;
 }
 
+/* ---------- LAYOUT (shared by every mood) ---------- */
+/* one centered reading column */
+header, main {
+	max-width: 40rem;
+	margin-inline: auto;
+	text-align: center;
+}
+p {
+	text-align: left;
+	margin: var(--space);
+	text-wrap: pretty;
+}
+h2 {
+	margin-block: var(--space-xxl);
+}
+blockquote {
+	margin: var(--space-xl);
+}
+em, i {
+	font-style: italic;
+}
+a {
+	text-decoration: underline;
+}
+
+
 /* ---------- BARE ---------- */
 /* one size, one color, lots of empty space */
 body:has(#bare:checked) {
-
-	/* everything is the same size as the body text */
-	h1, h2, h3, blockquote{
-		font-size: var(--text-base);
-	}
-
-	h2{
-		margin-block: var(--space-xxl);
-		text-transform: uppercase;
-	}
-
-	/* one centered reading column */
-	header, main {
-		max-width: 40rem;
-		margin-inline: auto;
-		text-align: center;
-	}
-	p {
-		text-align: left;
-		margin: var(--space);
-		text-wrap:pretty;
-	}
-
-	/*title circle */
-	hgroup {
-		width: 30rem;
+	/* frame: a thin circle */
+	hgroup, footer {
+		width: min(30rem, 100%);
 		aspect-ratio: 1;
-		margin: auto;
+		margin: var(--space) auto;
 		border: 0.1rem solid;
 		border-radius: 50%;
 		align-content: center;
-		text-align: center;
-		margin:var(--space);
 	}
+	h2 { text-transform: uppercase; }
 
-	/* feelings are bold */
-	mark {
-		font-weight: 600;
-	}
-	em, i{
-		font-style: italic;
-	}
-	/* facts are greyed out */
-	b {
-		font-weight: normal;
-		opacity: 0.5;
-	}
-	a{
-		text-decoration: underline;
-	}
-
-
-	/* blockquotes are centered and given more empty space*/
-	blockquote {
-		text-align: center;
-		margin:var(--space-xl);
-	}
+	mark { font-weight: 600; }                     /* feelings: bold */
+	b { font-weight: normal; opacity: 0.5; }      /* facts: grey */
 }
 
 /* ---------- LUXURIOUS ---------- */
@@ -165,95 +144,6 @@ body:has(#lux:checked) {
 	--accent: var(--tan);
 	--font: Georgia, serif;
 
-	text-align: center;
-	padding: var(--space-l) var(--space);
-
-	p {
-		max-width: 40rem;
-		margin: auto;
-		margin-block:var(--space-l);
-		text-align: left;
-		text-wrap: pretty;
-	}
-
-	/* header design */
-	hgroup::after,
-	h2::after {
-		content: "—  ⚜️  —";
-		display: block;
-		white-space: pre;
-		color: var(--accent);
-	}
-	hgroup {
-		margin-block: var(--space-xl);
-		text-align:center;
-	}
-
-	/* gold spaced capitals: the "LUXURY" lettering */
-	h1, h2, dt {
-		font-size: var(--text-m);
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.35em;
-		color: var(--accent);
-		text-shadow: var(--raised);
-	}
-
-	h2 {
-		font-size: var(--text-m);
-		margin-block: var(--space-xl) var(--space-l);
-	}
-	/* the small divider under ROCK and ME */
-	h2::after {
-		content: "—  ⚜️  —";
-		display: block;
-
-	}
-
-	/* feelings: big gold script */
-	h1 em, blockquote i, dd, footer i {
-		font-family: 'Pinyon Script', cursive;
-		text-transform: lowercase;
-		letter-spacing: 0;
-		color: var(--accent);
-	}
-	h1 em {
-		display: block;
-		font-size: var(--text-xl);
-		line-height: 1.3;
-	}
-	dd {
-		font-size: var(--text-xl);
-		line-height: 1.3;
-		margin-bottom: var(--space);
-	}
-	footer i {
-		font-size: var(--text-l);
-	}
-
-	/* quotes: larger serif, gold script feelings, spaced-capital facts */
-	blockquote {
-		max-width: 36rem;
-		margin: var(--space-xl) auto;
-		font-size: var(--text-m);
-		line-height: 1.3;
-	}
-	blockquote i {
-		font-size: 1.6em;
-	}
-	blockquote b {
-		font-size: 0.6em;
-		text-transform: uppercase;
-		letter-spacing: 0.25em;
-		color: var(--accent);
-	}
-
-	mark {
-		color: inherit;
-		text-decoration: underline 1px var(--accent);
-		text-underline-offset: 0.3em;
-	}
-}
 
 /*-------------------MOBILE-------------------------*/
 @media (max-width: 600px) {
