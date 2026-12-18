@@ -8,17 +8,24 @@
 	--orange: rgb(220, 59, 0);
 
 	--text-base: 1rem;
-	--text-big: 3rem;
+	--text-m:calc(var(--text-base)*2);
+	--text-l:calc(var(--text-base)*4);
+	--text-xl:calc(var(--text-base)*6);
 	--space: 2rem;
+	--space-l: calc(var(--space)*2);
+	--space-xl: calc(var(--space)*4);
+	--space-xxl: calc(var(--space)*8);
 }
 
 /* ---------- MOODS (bare is the default) ---------- */
 body {
 	--bg: var(--cream);
 	--ink: black;
-	--accent: var(--maroon);
+	--accent: var(--brown);
 	--font: Arial, sans-serif;
 }
+
+
 body:has(#lux:checked) {
 	--bg: var(--brown);
 	--ink: var(--cream);
@@ -43,16 +50,13 @@ body {
 	color: var(--ink);
 	font-family: var(--font);
 	font-size: var(--text-base);
-	line-height: 1.6;
+	line-height: 1.8;
 
 	display: grid;
 	grid-template-columns: 10rem 1fr;
 }
-body > header,
-main {
-	grid-column: 2;
-	padding: var(--space);
-}
+
+
 
 /* ---------- MOOD SWITCHER ---------- */
 .moods {
@@ -63,14 +67,16 @@ main {
 	margin: 0;
 	padding: var(--space) 1rem;
 	border: none;
+
+	input {
+	appearance: auto; /* radio button appearance */
+	margin-right: 0.5rem;
+	accent-color: var(--ink);
+	}
 }
 
 /* ---------- TEXT ---------- */
-h1,
-h2 {
-	font-size: var(--text-big);
-	line-height: 1.1;
-}
+
 em,
 i,
 mark {
@@ -83,3 +89,66 @@ a {
 p {
 	max-width: 40rem;
 }
+
+/* ---------- BARE ---------- */
+/* one size, one color, lots of empty space */
+body:has(#bare:checked) {
+
+	/* everything is the same size as the body text */
+	h1, h2, h3, blockquote{
+		font-size: var(--text-base);
+	}
+
+	h2{
+		margin-block: var(--space-xxl);
+		text-transform: uppercase;
+	}
+
+	/* one centered reading column */
+	header, main {
+		max-width: 40rem;
+		margin-inline: auto;
+		text-align: center;
+	}
+	p {
+		text-align: left;
+		margin: var(--space);
+		text-wrap:pretty;
+	}
+
+	/*title circle */
+	hgroup {
+		width: 30rem;
+		aspect-ratio: 1;
+		margin: auto;
+		border: 0.1rem solid;
+		border-radius: 50%;
+		align-content: center;
+		text-align: center;
+		margin:var(--space);
+	}
+
+	/* feelings are bold */
+	mark {
+		font-weight: 600;
+	}
+	em, i{
+		font-style: italic;
+	}
+	/* facts are greyed out */
+	b {
+		font-weight: normal;
+		opacity: 0.5;
+	}
+	a{
+		text-decoration: underline;
+	}
+
+
+	/* blockquotes are centered and given more empty space*/
+	blockquote {
+		text-align: center;
+		margin:var(--space-xl);
+	}
+}
+
