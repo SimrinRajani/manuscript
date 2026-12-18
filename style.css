@@ -142,13 +142,12 @@ footer p{
 
 
 /* ---------- BARE ---------- */
-/* one size, one color, lots of empty space */
 body:has(#bare:checked) {
 header, main {
 	max-width: 42rem;
 }
 
-	/* frame: a thin circle */
+	/* header circle */
 	hgroup, footer {
 		width: min(30rem, 100%);
 		aspect-ratio: 1;
@@ -157,8 +156,11 @@ header, main {
 		border-radius: 50%;
 		align-content: center;
 	}
-	h2 { text-transform: uppercase; }
+	h2 {
+		text-transform: uppercase;
+	}
 
+	/* inline text decoration */
 	mark {
 		font-weight: 600;
 	}/* feelings: bold */
@@ -166,11 +168,9 @@ header, main {
 		font-weight: normal;
 		color:var(--coffee);
 	}
-
-		/* facts: lighter */
 }
 
-/* ---------- LUXURIOUS ---------- */
+/* ---------- LUXURY ---------- */
 body:has(#lux:checked) {
 	--glow: 0 0 0.6rem rgb(228 194 140 / 0.5);
 	--glow-strong: 0 0 0.5rem var(--accent), 0 0 1.5rem var(--accent), 0 0 3rem var(--accent);
@@ -185,7 +185,7 @@ body:has(#lux:checked) {
 		margin-block: var(--space);
 	}
 
-	/* title: tiny spaced capitals, huge script */
+	/* title*/
 	h1, h2 {
 		text-transform: uppercase;
 		letter-spacing: 0.02rem;
@@ -202,7 +202,7 @@ body:has(#lux:checked) {
 		margin-block:var(--space-xl);
 	}
 
-	/* feelings: gold script */
+	/* inline text decor */
 	i, em, dd {
 		font-family:var(--font-display);
 		font-size: var(--text-m);
@@ -210,24 +210,20 @@ body:has(#lux:checked) {
 	dd {
 		font-size: var(--text-l);
 	}
-
-	/* facts: small spaced capitals */
 	b {
 		font-size: var(--text-base);
 		text-transform: uppercase;
 		letter-spacing: 0.02rem;
 	}
-
-	blockquote {
-		font-size: var(--text-m);
-	}
 	mark {
 		color: var(--accent);
 	}
-
 	a{
 		text-decoration: underline 1px var(--accent);
 		text-underline-offset: 0.3rem;
+	}
+	blockquote {
+		font-size: var(--text-m);
 	}
 
 	/* gold glow */
@@ -236,7 +232,7 @@ body:has(#lux:checked) {
 		text-shadow: var(--glow);
 	}
 
-	/* hover: the glow gets brighter */
+	/* hover glow */
 	i:hover, em:hover, dd:hover, a:hover{
 		text-shadow: var(--glow-strong);
 	}
@@ -252,8 +248,6 @@ body:has(#lux:checked) {
 body:has(#soft:checked) {
 	font-variation-settings: "SOFT" 100;
 
-
-	/* frame: soft blurred circles of color behind the title and the ending */
 & > header,
 & footer {
   padding-block: var(--space-xl);
@@ -288,7 +282,7 @@ body:has(#soft:checked) {
 		font-family:var(--font-display);
 	}
 
-	/* feelings*/
+	/* inline text decor */
 	i, em, dd {
 		font-style: italic;
 		font-weight: 800;
@@ -299,14 +293,10 @@ body:has(#soft:checked) {
 		color: var(--coffee);
 		font-family:var(--font-display);
 	}
-
-	/* facts: light and thin */
 	b {
 		font-weight: 400;
 		color: var(--coffee);
 	}
-
-	/* highlights: a soft pill shaped highlight*/
 	mark {
 		color: var(--ink);
 		background: color-mix(in srgb, var(--accent) 50%, transparent);
@@ -316,6 +306,11 @@ body:has(#soft:checked) {
 	a {
 		text-decoration: underline 0.2rem var(--accent);
 		text-underline-offset: 0.3rem;
+	}
+
+	/* hover glow */
+	dd:hover, a:hover {
+		background: radial-gradient(var(--accent) 20%, transparent 80%);
 	}
 
 	footer{
@@ -355,6 +350,7 @@ body:has(#bold:checked) {
 		margin-inline: 0;
 	}
 
+	/*inline text decor*/
 	i, em {
 		font-style: normal;
 		background: var(--accent);
@@ -368,13 +364,9 @@ body:has(#bold:checked) {
 		line-height: 1;
 		letter-spacing: -0.01em;
 	}
-
-	/* facts: faded */
 	b {
 		opacity: 0.4;
 	}
-
-	/* highlights: an outlined pill */
 	mark {
 		color: var(--bg);
 		border: 0.15rem solid var(--accent);
@@ -387,7 +379,7 @@ body:has(#bold:checked) {
 		text-underline-offset: 0.3rem;
 	}
 
-	/* hover: feelings, highlights and links flip to cream */
+	/* hover color flip*/
 	i:hover, em:hover, dd:hover, mark:hover, a:hover {
 		background: var(--ink);
 		color: var(--bg);
