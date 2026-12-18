@@ -4,8 +4,7 @@
 	--dark: #020000;
 	--cream: rgb(248, 242, 233);
 	--tan: hsl(37, 62%, 72%);
-	--pink: rgb(240, 198, 211);
-	--dark-pink:rgb(222, 70, 123);
+	--coffee: rgb(144, 110, 74);
 
 	--text-base: 1rem;
 	--text-m:calc(var(--text-base)*2);
@@ -43,7 +42,7 @@ body:has(#lux:checked) {
 body:has(#soft:checked) {
 	--bg: var(--cream);
 	--ink: var(--brown);
-	--accent: var(--pink);
+	--accent: var(--tan);
 	--font: var(--soft-font);
 	--font-display:var(--soft-font-display);
 }
@@ -150,8 +149,15 @@ body:has(#bare:checked) {
 	}
 	h2 { text-transform: uppercase; }
 
-	mark { font-weight: 600; }                     /* feelings: bold */
-	b { font-weight: normal; opacity: 0.5; }      /* facts: grey */
+	mark {
+		font-weight: 600;
+	}/* feelings: bold */
+	b {
+		font-weight: normal;
+		color:var(--coffee);
+	}
+
+		/* facts: lighter */
 }
 
 /* ---------- LUXURIOUS ---------- */
@@ -240,8 +246,8 @@ body:has(#soft:checked) {
 		padding-block:var(--space-l);
 		margin-block:var(--space-xl);
 		border-radius: 50%;
-		background: var(--pink);
-		box-shadow: 0 0 4rem 1rem var(--dark-pink);   /* blurs the edge */
+		background: var(--accent);
+		box-shadow: 0 0 4rem 1rem var(--coffee);   /* blurs the edge */
 		p{
 			text-align:center;
 		}
@@ -266,7 +272,7 @@ body:has(#soft:checked) {
 		font-size: var(--text-m);
 		line-height: 1.3;
 		padding: var(--space-l);
-		background: radial-gradient(var(--pink) 30%, transparent 70%);
+		background: radial-gradient(var(--accent) 30%, transparent 70%);
 		font-family:var(--font-display);
 	}
 
@@ -274,29 +280,29 @@ body:has(#soft:checked) {
 	i, em, dd {
 		font-style: italic;
 		font-weight: 800;
-		color: var(--brown);
+		color: var(--ink);
 	}
 	dd {
 		font-size: var(--text-l);
-		color: var(--dark-pink);
+		color: var(--coffee);
 		font-family:var(--font-display);
 	}
 
 	/* facts: light and thin */
 	b {
 		font-weight: 400;
-		color: var(--dark-pink);
+		color: var(--coffee);
 	}
 
 	/* highlights: a soft pink pill */
 	mark {
-		color: var(--brown);
-		background: rgb(232 161 184 / 50%);
+		color: var(--ink);
+		background: color-mix(in srgb, var(--accent) 50%, transparent);
 		border-radius: 1rem;
 		padding-inline: 0.3rem;
 	}
 	a {
-		text-decoration: underline 0.2rem var(--pink);
+		text-decoration: underline 0.2rem var(--accent);
 		text-underline-offset: 0.3rem;
 	}
 
