@@ -1,10 +1,10 @@
 /* ---------- COLORS AND SIZES (never change) ---------- */
 :root {
-	--brown: rgb(64, 22, 10);
+	--brown: rgb(52, 21, 7);
 	--dark: #020000;
 	--cream: rgb(248, 242, 233);
-	--tan: hsl(37, 62%, 72%);
-	--coffee: rgb(144, 110, 74);
+	--tan: hsl(32, 62%, 72%);
+	--coffee: rgb(129, 94, 58);
 
 	--text-base: 1rem;
 	--text-m:calc(var(--text-base)*2);
@@ -47,9 +47,9 @@ body:has(#soft:checked) {
 	--font-display:var(--soft-font-display);
 }
 body:has(#bold:checked) {
-	--bg: var(--dark-pink);
-	--ink: var(--dark);
-	--accent: var(--pink);
+	--bg: var(--brown);
+	--ink: var(--cream);
+	--accent: var(--coffee);
 	--font: var(--bold-font);
 	--font-display:var(--bold-font-display);
 }
