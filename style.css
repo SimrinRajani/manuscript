@@ -117,6 +117,9 @@ em, i {
 a {
 	text-decoration: underline;
 }
+footer p{
+	text-align:center;
+}
 
 
 /* ---------- BARE ---------- */
@@ -138,10 +141,79 @@ body:has(#bare:checked) {
 }
 
 /* ---------- LUXURIOUS ---------- */
-/* gold on dark: spaced capitals for facts, big script for feelings, the bare circle in gold */
+/* gold on near-black. Facts in small spaced capitals,
+   feelings in big gold script that glows brighter when you hover */
 body:has(#lux:checked) {
-}
+	--glow: 0 0 0.6rem rgb(228 194 140 / 0.5);
+		--glow-strong: 0 0 0.5rem var(--accent), 0 0 1.5rem var(--accent), 0 0 3rem var(--accent);
 
+	hgroup::before, footer::after, h2::after {
+		content: "—  ⚜️  —";
+		display: block;
+		font-size: var(--text-m);
+		margin-block: var(--space);
+	}
+
+	/* title: tiny spaced capitals, huge script */
+	h1, h2 {
+		text-transform: uppercase;
+		letter-spacing: 0.02rem;
+	}
+	h1 em {
+		display: block;
+		font-size: calc(var(--text-xl) * 2);
+		line-height: 1.6;
+		text-transform: lowercase;
+	}
+	h2{
+		font-size:var(--text-l);
+		margin-block:var(--space-xl);
+	}
+
+	/* feelings: gold script */
+	i, em, dd {
+		font-family: 'Pinyon Script', cursive;
+		font-size: var(--text-m);
+	}
+	dd {
+		font-size: var(--text-l);
+	}
+
+	/* facts: small spaced capitals */
+	b {
+		font-size: var(--text-base);
+		text-transform: uppercase;
+		letter-spacing: 0.02rem;
+	}
+
+	blockquote {
+		font-size: var(--text-m);
+	}
+	mark {
+		color: var(--accent);
+	}
+
+	a{
+		text-decoration: underline 1px var(--accent);
+		text-underline-offset: 0.3rem;
+	}
+
+	/* gold glow */
+	h1, h2, i, em, dd, b {
+		color: var(--accent);
+		text-shadow: var(--glow);
+	}
+
+	/* hover: the glow gets brighter */
+	i:hover, em:hover, dd:hover, a:hover{
+		text-shadow: var(--glow-strong);
+	}
+
+	footer{
+		font-size: var(--text-m);
+	}
+
+}
 /*-------------------MOBILE-------------------------*/
 @media (max-width: 600px) {
 
