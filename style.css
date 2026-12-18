@@ -6,10 +6,11 @@
 	--tan: hsl(32, 62%, 72%);
 	--coffee: rgb(129, 94, 58);
 
-	--text-base: 1rem;
+	--text-base: 1.2rem;
 	--text-m:calc(var(--text-base)*2);
 	--text-l:calc(var(--text-base)*4);
 	--text-xl:calc(var(--text-base)*6);
+	--text-xxl:calc(var(--text-base)*8);
 	--space: 2rem;
 	--space-l: calc(var(--space)*2);
 	--space-xl: calc(var(--space)*4);
@@ -103,13 +104,13 @@ a {
 	text-decoration: underline;
 }
 p {
-	max-width: 40rem;
+	max-width: 50rem;
 }
 
 /* ---------- LAYOUT (shared by every mood) ---------- */
 /* one centered reading column */
 header, main {
-	max-width: 40rem;
+	max-width: 50rem;
 	margin-inline: auto;
 	text-align: center;
 }
@@ -138,6 +139,10 @@ footer p{
 /* ---------- BARE ---------- */
 /* one size, one color, lots of empty space */
 body:has(#bare:checked) {
+header, main {
+	max-width: 42rem;
+}
+
 	/* frame: a thin circle */
 	hgroup, footer {
 		width: min(30rem, 100%);
@@ -167,6 +172,9 @@ body:has(#lux:checked) {
 	--glow: 0 0 0.6rem rgb(228 194 140 / 0.5);
 	--glow-strong: 0 0 0.5rem var(--accent), 0 0 1.5rem var(--accent), 0 0 3rem var(--accent);
 
+	p{
+		font-size: calc(var(--text-base)*1.2);
+	}
 	hgroup::before, footer::after, h2::after {
 		content: "—  ⚜️  —";
 		display: block;
@@ -178,6 +186,7 @@ body:has(#lux:checked) {
 	h1, h2 {
 		text-transform: uppercase;
 		letter-spacing: 0.02rem;
+		font-size: var(--text-m);
 	}
 	h1 em {
 		display: block;
@@ -236,29 +245,27 @@ body:has(#lux:checked) {
 }
 
 /* ---------- SOFT ---------- */
-/* pink glow */
+/* tan glow */
 body:has(#soft:checked) {
-	main,main p {
-  		max-width: 48rem;
-	}
-	/* frame: a glowing pink oval with a thin ring */
-	hgroup, footer {
-		padding-block:var(--space-l);
-		margin-block:var(--space-xl);
-		border-radius: 50%;
-		background: var(--accent);
-		box-shadow: 0 0 4rem 1rem var(--coffee);   /* blurs the edge */
-		p{
-			text-align:center;
-		}
-	}
+	font-variation-settings: "SOFT" 100;
+
+
+	/* frame: soft blurred circles of color behind the title and the ending */
+	& > header,& footer {
+  padding-block: var(--space-xxl);
+  background:
+    radial-gradient(circle at 30% 35%, var(--tan), transparent 35%),
+    radial-gradient(circle at 70% 55%, color-mix(in srgb, var(--coffee) 60%, transparent), transparent 30%),
+    radial-gradient(circle at 45% 80%, color-mix(in srgb, var(--brown) 25%, transparent), transparent 30%);
+}
 
 	/* title and headings*/
 	h1 {
-		font-size: var(--text-l);
+		font-size: var(--text-xxl);
 		font-weight: 800;
 		line-height: 1;
 		font-family:var(--font-display);
+		text-transform: lowercase;
 	}
 	h2 {
 		font-size: var(--text-l);
@@ -266,6 +273,7 @@ body:has(#soft:checked) {
 		font-style: italic;
 		margin-block: var(--space-xl);
 		font-family:var(--font-display);
+		text-transform: lowercase;
 	}
 
 	blockquote {
@@ -310,6 +318,26 @@ body:has(#soft:checked) {
 		font-size:var(--text-m);
 	}
 }
+
+/* ---------- BOLD ---------- */
+/* loud, heavy, graphic. No frame: the type is the frame */
+body:has(#bold:checked) {
+
+	/* title and headings: huge, tight lowercase */
+	h1, h2 {
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		font-weight: 900;
+		line-height: 0.9;
+	}
+	h1 em {
+		display: block;
+	}
+	h1,h2 {
+		margin-block: var(--space-xl);
+	}
+
+
 
 /*-------------------MOBILE-------------------------*/
 @media (max-width: 600px) {
