@@ -1,10 +1,11 @@
 /* ---------- COLORS AND SIZES (never change) ---------- */
 :root {
 	--brown: rgb(64, 22, 10);
-	--maroon: #070707;
+	--dark: #020000;
 	--cream: rgb(248, 242, 233);
 	--tan: #e4c28c;
-	--pink: rgb(230, 66, 118);
+	--pink: rgb(232, 161, 184);
+	--dark-pink:rgb(222, 70, 123);
 
 	--text-base: 1rem;
 	--text-m:calc(var(--text-base)*2);
@@ -24,20 +25,20 @@ body {
 	--font: Arial, sans-serif;
 }
 body:has(#lux:checked) {
-	--bg: var(--brown);
+	--bg: var(--dark);
 	--ink: var(--cream);
 	--accent: var(--tan);
-	--font: Georgia, serif;
+	--font: 'Cormorant', Georgia, serif;
 }
 body:has(#soft:checked) {
-	--bg: var(--pink);
-	--ink: var(--cream);
-	--accent: var(--maroon);
+	--bg: var(--cream);
+	--ink: var(--brown);
+	--accent: var(--pink);
 }
 body:has(#bold:checked) {
-	--bg: var(--orange);
-	--ink: var(--brown);
-	--accent: var(--cream);
+	--bg: var(--dark-pink);
+	--ink: var(--dark);
+	--accent: var(--pink);
 }
 
 /* ---------- PAGE ---------- */
@@ -139,11 +140,7 @@ body:has(#bare:checked) {
 /* ---------- LUXURIOUS ---------- */
 /* gold on dark: spaced capitals for facts, big script for feelings, the bare circle in gold */
 body:has(#lux:checked) {
-	--bg: linear-gradient(var(--brown), var(--maroon));
-	--ink: var(--cream);
-	--accent: var(--tan);
-	--font: Georgia, serif;
-
+}
 
 /*-------------------MOBILE-------------------------*/
 @media (max-width: 600px) {
